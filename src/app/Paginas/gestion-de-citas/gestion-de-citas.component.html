@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+      <ion-buttons slot = "start">
+        <ion-back-button defaultHref="/home" />
+      </ion-buttons>
+    <ion-title>
+      Gestion de Citas
+    </ion-title> 
+    </ion-toolbar>
+
+     
+<ion-list>
+  <ion-list-header>
+    <ion-label>Crear una nueva cita</ion-label>
+  </ion-list-header>
+   <ion-item>
+    <ion-input required="required" minlength="5"  #fraseInput ="ngModel" label="Cita" [(ngModel)] = "cita"></ion-input>
+  </ion-item>
+
+   <ion-item>
+    <ion-input required="required" minlength="2" #autorInput ="ngModel" label="Autor" [(ngModel)] = "autor"></ion-input>
+  </ion-item>
+  <ion-button size="small" (click)="agregar()" >
+  Agregar +
+  <ion-icon slot="end" ></ion-icon>
+</ion-button>
+<ion-item>
+  <ion-text [hidden]="fraseInput.valid || fraseInput.pristine"
+  color="danger"
+  >Error, debe escribir mas de 5 carateres en la casilla frase</ion-text>
+</ion-item>
+
+<ion-item>
+  <ion-text [hidden]="autorInput.valid || autorInput.pristine"
+   color="danger"
+  >Error, debe escribir mas de 2 carateres en la casilla autor</ion-text>
+</ion-item>
+</ion-list>
+
+<ion-content>
+<!-- 
+  <ion-item *ngFor="let item of frase; let i =index" >
+    <ion-label>
+      <h2>{{ item.cita }}</h2>
+      <ion-note>{{ item.autor }}</ion-note>
+    </ion-label>
+
+      <ion-buttons slot="end">
+        <ion-button>-</ion-button>
+      <ion-button color="danger" (click)="eliminar(i)" >
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+  </ion-item>
+-->
+
+  <app-cita-prueba *ngFor="let item of frase;let i = index"
+  [frase]="item"
+  [mostrarEliminar]="true"
+  (eliminar)="eliminar(i)"></app-cita-prueba>
+
+</ion-content>
